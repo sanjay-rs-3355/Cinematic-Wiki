@@ -23,7 +23,15 @@
         <li><a href="Monstervers.html">MonsterVerse</a></li>
       </ul>
     </nav>
+    <form id="archive-search" class="search-container" role="search" hidden>
+      <input id="query" type="search" placeholder="Search..." aria-label="Search all universes" autocomplete="off">
+      <button type="submit" aria-label="Search">&#128269;</button>
+    </form>
   </header>
+  <section class="fade-section">
+    <h2>Explore the Titans</h2>
+    <p>Meet the heroes, villains, and titans of the multiverse.</p>
+  </section>
 
 
 <!-- 🎥 Background Video Section -->
@@ -39,21 +47,14 @@
     </section>
 
   </div>
-</section>
   <div class="intro-controls">
     <button id="intro-toggle" type="button" hidden>Play intro</button>
     <p id="intro-status" role="status"></p>
   </div>
+</section>
 <h2 class="video-title">Enter the Multiverse</h2>
   <main>
     <section id="explore">
-      <form id="archive-search" role="search" hidden>
-        <div class="search-field">
-          <label for="query">Search all universes</label>
-          <input id="query" type="search" placeholder="Try Iron Man, Batman, or Godzilla" autocomplete="off">
-        </div>
-        <button type="submit">Search</button>
-      </form>
       <p id="search-status" role="status"></p>
       <ul id="search-results" class="search-results" hidden></ul>
       <h3>Select Your Universe</h3>
@@ -93,16 +94,19 @@
     <p>&copy; 2025 R.S.Monsters | Designed with a Godzilla theme</p>
   </footer>
   <button id="friday-toggle" type="button" aria-expanded="false" aria-controls="friday-panel" aria-label="FRIDAY assistant" hidden>🤖</button>
-  <section id="friday-panel" aria-labelledby="friday-title" hidden>
-    <div class="panel-heading"><h2 id="friday-title">FRIDAY</h2><button id="friday-close" type="button">Close</button></div>
+  <div id="friday-panel" aria-labelledby="friday-title" hidden>
+    <h4 id="friday-title">FRIDAY Assistant</h4>
     <div id="chatbox" role="log" aria-label="Conversation"></div>
     <form id="friday-form">
-      <label for="userInput">Ask about a character or topic</label>
-      <input type="text" id="userInput" required>
-      <div class="actions"><button type="submit">Send</button><button id="mic" type="button" hidden>Use microphone</button></div>
-      <label id="voice-control" hidden>Voice volume <input type="range" id="volumeControl" min="0" max="1" step="0.1" value="0.5"></label>
+      <input type="text" id="userInput" placeholder="Ask me something..." aria-label="Ask FRIDAY" required>
+      <button type="submit">Send</button>
+      <button id="mic" type="button" aria-label="Use microphone" hidden>🎤</button>
+      <div id="voice-control" class="friday-controls" hidden>
+        <label for="volumeControl">🔊</label>
+        <input type="range" id="volumeControl" aria-label="Voice volume" min="0" max="1" step="0.1" value="0.5">
+      </div>
     </form>
     <p id="friday-status" role="status"></p>
-  </section>
+  </div>
 </body>
 </html>

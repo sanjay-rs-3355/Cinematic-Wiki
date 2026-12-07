@@ -24,39 +24,42 @@
         </ul>
       </nav>
     </div>
-  </header>
-
-  <!-- 🦸 Marvel Heroes Card Section -->
   <div class="intro-controls">
     <button id="intro-toggle" type="button" hidden>Play intro</button>
     <p id="intro-status" role="status"></p>
   </div>
+  </header>
+
+  <!-- 🦸 Marvel Heroes Card Section -->
   <main>
     <div id="archive" class="shell archive">
-      <form id="archive-search" role="search" hidden>
-        <div class="search-field">
-          <label for="query">Search Marvel</label>
-          <input id="query" type="search" placeholder="Search names, teams, or keywords" autocomplete="off">
-        </div>
-        <div class="search-field category-field">
-          <label for="category">Category</label>
-          <select id="category">
-            <option value="">All categories</option>
-            <option value="0">Avengers</option>
-            <option value="1">Guardians of the Galaxy</option>
-            <option value="2">X-Men</option>
-            <option value="3">Fantastic Four</option>
-            <option value="4">Eternals</option>
-            <option value="5">S.H.I.E.L.D. Agents</option>
-            <option value="6">Midnight Sons</option>
-            <option value="20">Villains</option>
-            <option value="21">More heroes</option>
-            <option value="22">Antiheroes &amp; rivals</option>
-            <option value="34">TVA &amp; the multiverse</option>
-          </select>
-        </div>
-      </form>
-      <p id="search-status" role="status"></p>
+      <details class="profile-filters" id="profile-filters" hidden>
+        <summary>Search and filter profiles</summary>
+        <form id="archive-search" role="search" hidden>
+          <div class="search-field">
+            <label for="query">Search Marvel</label>
+            <input id="query" type="search" placeholder="Search names, teams, or keywords" autocomplete="off">
+          </div>
+          <div class="search-field category-field">
+            <label for="category">Category</label>
+            <select id="category">
+              <option value="">All categories</option>
+              <option value="0">Avengers</option>
+              <option value="1">Guardians of the Galaxy</option>
+              <option value="2">X-Men</option>
+              <option value="3">Fantastic Four</option>
+              <option value="4">Eternals</option>
+              <option value="5">S.H.I.E.L.D. Agents</option>
+              <option value="6">Midnight Sons</option>
+              <option value="20">Villains</option>
+              <option value="21">More heroes</option>
+              <option value="22">Antiheroes &amp; rivals</option>
+              <option value="34">TVA &amp; the multiverse</option>
+            </select>
+          </div>
+        </form>
+        <p id="search-status" role="status"></p>
+      </details>
 
       <section class="group" data-group="0">
         <h2 class="hero-section-title">Avengers</h2>
@@ -922,16 +925,19 @@
     <p>&copy; 2025 Kaiju Wiki | Marvel Universe</p>
   </footer>
   <button id="friday-toggle" type="button" aria-expanded="false" aria-controls="friday-panel" aria-label="FRIDAY assistant" hidden>🤖</button>
-  <section id="friday-panel" aria-labelledby="friday-title" hidden>
-    <div class="panel-heading"><h2 id="friday-title">FRIDAY</h2><button id="friday-close" type="button">Close</button></div>
+  <div id="friday-panel" aria-labelledby="friday-title" hidden>
+    <h4 id="friday-title">FRIDAY Assistant</h4>
     <div id="chatbox" role="log" aria-label="Conversation"></div>
     <form id="friday-form">
-      <label for="userInput">Ask about a character or topic</label>
-      <input type="text" id="userInput" required>
-      <div class="actions"><button type="submit">Send</button><button id="mic" type="button" hidden>Use microphone</button></div>
-      <label id="voice-control" hidden>Voice volume <input type="range" id="volumeControl" min="0" max="1" step="0.1" value="0.5"></label>
+      <input type="text" id="userInput" placeholder="Ask me something..." aria-label="Ask FRIDAY" required>
+      <button type="submit">Send</button>
+      <button id="mic" type="button" aria-label="Use microphone" hidden>🎤</button>
+      <div id="voice-control" class="friday-controls" hidden>
+        <label for="volumeControl">🔊</label>
+        <input type="range" id="volumeControl" aria-label="Voice volume" min="0" max="1" step="0.1" value="0.5">
+      </div>
     </form>
     <p id="friday-status" role="status"></p>
-  </section>
+  </div>
 </body>
 </html>
