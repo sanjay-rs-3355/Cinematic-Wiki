@@ -1,43 +1,52 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Marvel, DC and the MonsterVerse in one fan-made archive.">
-  <title>Cinematic Wiki</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>R.S.Monsters</title>
+  <base href="./">
+  <link rel="stylesheet" href="Style.css" />
   <link rel="stylesheet" href="wiki.css">
   <script src="script.js" defer></script>
+
 </head>
-<body class="home">
-  <a class="skip-link" href="#archive">Skip to archive</a>
-  <header class="site-header">
-    <div class="shell header-inner">
-      <a class="brand" href="index.html">Cinematic Wiki</a>
-      <nav aria-label="Universes">
-        <a href="index.html" aria-current="page">Home</a>
-        <a href="Marvel.html">Marvel</a>
-        <a href="Dcu.html">DC</a>
-        <a href="Monstervers.html">MonsterVerse</a>
-      </nav>
-      <button id="theme-toggle" type="button" hidden>Light mode</button>
+<body>
+  <header>
+    <div class="logo-container">
+      <img src="logo.jpg" alt="Kaiju Wiki Logo" class="logo" />
+      <h1 class="hero-section-title" id="animatedTitle">R.S.Monsters</h1>
     </div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="Marvel.html">Marvel</a></li>
+        <li><a href="Dcu.html">DC</a></li>
+        <li><a href="Monstervers.html">MonsterVerse</a></li>
+      </ul>
+    </nav>
   </header>
-  <main>
+
+
+<!-- 🎥 Background Video Section -->
+<section class="video-background-section">
+ <video id="intro" muted loop playsinline preload="none" class="bg-video" poster="monstervers-img/godzila.webp" data-src="Timeline-1.mp4" aria-hidden="true"></video>
+    <div class="video-overlay">
     <section class="hero">
-      <img class="hero-art" src="monstervers-img/godzila.webp" alt="" fetchpriority="high">
-      <video id="intro" class="hero-art" muted loop playsinline preload="none" data-src="Timeline-1.mp4" aria-hidden="true" hidden></video>
-      <div class="shell hero-copy">
-        <p class="eyebrow">R.S. · Fan archive</p>
-        <h1>Cinematic Wiki</h1>
-        <p class="hero-description">Marvel, DC and the MonsterVerse in one fan-made archive.</p>
-        <div class="actions">
-          <a class="primary" href="#archive">Explore universes</a>
-          <button id="intro-toggle" type="button" hidden>Play intro</button>
-        </div>
-        <p id="intro-status" role="status"></p>
+      <div class="hero-content">
+        <h2>Your Ultimate Superhero & MonsterVerse Wiki</h2>
+        <p>Dive into Marvel, DC, and MonsterVerse universes — never miss a story again!</p>
+        <a href="#explore" class="cta-button">Explore Universes</a>
       </div>
     </section>
-    <div id="archive" class="shell archive">
+
+  </div>
+</section>
+  <div class="intro-controls">
+    <button id="intro-toggle" type="button" hidden>Play intro</button>
+    <p id="intro-status" role="status"></p>
+  </div>
+<h2 class="video-title">Enter the Multiverse</h2>
+  <main>
+    <section id="explore">
       <form id="archive-search" role="search" hidden>
         <div class="search-field">
           <label for="query">Search all universes</label>
@@ -47,27 +56,43 @@
       </form>
       <p id="search-status" role="status"></p>
       <ul id="search-results" class="search-results" hidden></ul>
-      <section class="group">
-        <h2>Choose a universe</h2>
-        <div class="grid universe-grid">
-          <a class="universe marvel" href="Marvel.html">
-            <img src="marvel-img/Ironman2.webp" alt="" loading="lazy" decoding="async" width="320" height="400">
-            <div class="card-copy"><h3>Marvel <span aria-hidden="true">↗</span></h3><p>Explore the Avengers, the X-Men, the Guardians and more.</p></div>
-          </a>
-          <a class="universe dc" href="Dcu.html">
-            <img src="dcu-img/batman.webp" alt="" loading="lazy" decoding="async" width="320" height="400">
-            <div class="card-copy"><h3>DC <span aria-hidden="true">↗</span></h3><p>Meet the Justice League, the Teen Titans and the heroes of Gotham.</p></div>
-          </a>
-          <a class="universe monsterverse" href="Monstervers.html">
-            <img src="monstervers-img/godzila.webp" alt="" loading="lazy" decoding="async" width="320" height="400">
-            <div class="card-copy"><h3>MonsterVerse <span aria-hidden="true">↗</span></h3><p>Explore Godzilla, Kong and the titans of the kaiju archive.</p></div>
-          </a>
+      <h3>Select Your Universe</h3>
+      <div class="card-grid">
+        <!-- Marvel -->
+        <div class="card marvel">
+          <img src="marvel-img/marvel.webp" alt="MARVEL" />
+          <div class="card-content">
+            <h4>Marvel</h4>
+            <p>Explore heroes like Spider-Man, Iron Man, and the Avengers.</p>
+            <a href="Marvel.html" class="card-button">Explore Marvel</a>
+          </div>
         </div>
-      </section>
-    </div>
+        <!-- DC -->
+        <div class="card dc">
+          <img src="dcu-img/dcu.webp" alt="DCU" />
+          <div class="card-content">
+            <h4>DC</h4>
+            <p>Discover legends like Batman, Superman, and Wonder Woman.</p>
+            <a href="Dcu.html" class="card-button">Explore DC</a>
+          </div>
+        </div>
+        <!-- MonsterVerse -->
+        <div class="card monsterverse">
+          <img src="monstervers-img/monstervers.webp" alt="MonsterVerse" />
+          <div class="card-content">
+            <h4>MonsterVerse</h4>
+            <p>Witness titans like Godzilla and King Kong in epic battles.</p>
+            <a href="Monstervers.html" class="card-button">Explore MonsterVerse</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer class="shell">Cinematic Wiki · A fan project by R.S.</footer>
-  <button id="friday-toggle" type="button" aria-expanded="false" aria-controls="friday-panel" hidden>FRIDAY</button>
+
+  <footer>
+    <p>&copy; 2025 R.S.Monsters | Designed with a Godzilla theme</p>
+  </footer>
+  <button id="friday-toggle" type="button" aria-expanded="false" aria-controls="friday-panel" aria-label="FRIDAY assistant" hidden>🤖</button>
   <section id="friday-panel" aria-labelledby="friday-title" hidden>
     <div class="panel-heading"><h2 id="friday-title">FRIDAY</h2><button id="friday-close" type="button">Close</button></div>
     <div id="chatbox" role="log" aria-label="Conversation"></div>
