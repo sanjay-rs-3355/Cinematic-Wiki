@@ -95,7 +95,7 @@ body:has(#explore) { --clr-accent: #76ff03; }
   overflow: hidden;
 }
 body:has(link[href="DcStyle.css"]) .portrait-frame { height: 300px; }
-.card .portrait-sheet {
+.card .portrait-sheet, .profile-dialog .portrait-sheet {
   position: absolute;
   top: var(--portrait-top);
   left: var(--portrait-left);
@@ -104,4 +104,51 @@ body:has(link[href="DcStyle.css"]) .portrait-frame { height: 300px; }
   max-width: none;
   margin: 0;
   object-fit: fill;
+}
+
+.profile > img {
+  object-fit: contain;
+  object-position: center;
+}
+.profile > img, .portrait-frame { background: #101012; }
+.profile-details-button, .profile-dialog button {
+  padding: .45rem .7rem;
+  border: 1px solid var(--clr-accent);
+  border-radius: .45rem;
+  background: #101012;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.profile-details-button {
+  position: absolute;
+  z-index: 2;
+  top: .55rem;
+  right: .55rem;
+  font-size: .85rem;
+}
+.profile-details-button:hover, .profile-dialog button:hover { text-decoration: underline; }
+.profile-dialog {
+  width: min(46rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 1.2rem;
+  border: 1px solid var(--clr-accent);
+  border-radius: .9rem;
+  background: #141416;
+  color: #fff;
+  text-align: left;
+}
+.profile-dialog::backdrop { background: #000c; }
+.profile-dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; }
+.profile-dialog-header h2 { margin: 0 0 1rem; }
+.profile-dialog-grid { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: 1.25rem; }
+.profile-dialog-art > img { display: block; width: 100%; height: auto; max-height: 24rem; object-fit: contain; }
+.profile-dialog-art .portrait-frame { width: 100%; height: auto !important; aspect-ratio: 296 / 332; }
+.profile-dialog-summary { margin-top: 0; }
+.profile-dialog dt, .profile-dialog-related-label { font-weight: 700; }
+.profile-dialog dd { margin: 0 0 .65rem; color: #ddd; }
+.profile-dialog-related { display: flex; flex-wrap: wrap; gap: .35rem; padding: 0; margin: 0; list-style: none; }
+@media (max-width: 36rem) {
+  .profile-dialog-grid { grid-template-columns: 1fr; }
+  .profile-dialog-art { width: min(100%, 17rem); margin-inline: auto; }
 }

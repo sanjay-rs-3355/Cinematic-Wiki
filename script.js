@@ -70,9 +70,11 @@ if (feature && "IntersectionObserver" in window &&
 }
 
 for (const card of document.querySelectorAll(".profile[tabindex]")) {
-  card.addEventListener("click", () => card.classList.toggle("active"));
+  card.addEventListener("click", event => {
+    if (!event.target.closest("button")) card.classList.toggle("active");
+  });
   card.addEventListener("keydown", event => {
-    if (event.key === "Enter" || event.key === " ") {
+    if (event.target === card && (event.key === "Enter" || event.key === " ")) {
       event.preventDefault();
       card.classList.toggle("active");
     }
@@ -80,6 +82,85 @@ for (const card of document.querySelectorAll(".profile[tabindex]")) {
 }
 
 const groups = [...document.querySelectorAll("[data-group]")];
+const profileButtons = [...document.querySelectorAll(".profile-details-button")];
+
+function profileText(card) {
+  return [card.querySelector(".card-content").textContent, card.dataset.featured, card.dataset.identity]
+    .filter(Boolean).join(" ");
+}
+
+if (profileButtons.length) {
+  const profiles = profileButtons.map(button => button.closest(".profile"));
+  const dialog = document.createElement("dialog");
+  dialog.className = "profile-dialog";
+  dialog.setAttribute("aria-labelledby", "profile-dialog-name");
+  dialog.innerHTML = `
+    <div class="profile-dialog-header">
+      <h2 id="profile-dialog-name"></h2>
+      <form method="dialog"><button type="submit" autofocus>Close</button></form>
+    </div>
+    <div class="profile-dialog-grid">
+      <div class="profile-dialog-art"></div>
+      <div>
+        <p class="profile-dialog-summary"></p>
+        <dl>
+          <dt>Featured appearance</dt><dd class="profile-dialog-featured"></dd>
+          <dt>Archive section</dt><dd class="profile-dialog-section"></dd>
+          <dt class="profile-dialog-identity-label">Identity</dt><dd class="profile-dialog-identity"></dd>
+        </dl>
+        <p class="profile-dialog-related-label">Related profiles</p>
+        <ul class="profile-dialog-related"></ul>
+      </div>
+    </div>`;
+  document.body.append(dialog);
+  let opener;
+
+  function showProfile(card) {
+    const name = card.querySelector("h3").textContent;
+    const group = card.closest(".group");
+    const art = card.querySelector(".portrait-frame, img").cloneNode(true);
+    const image = art.matches("img") ? art : art.querySelector("img");
+    image.loading = "eager";
+    image.alt = name;
+    dialog.querySelector("h2").textContent = name;
+    dialog.querySelector(".profile-dialog-art").replaceChildren(art);
+    dialog.querySelector(".profile-dialog-summary").textContent = card.querySelector(".card-content p").textContent;
+    dialog.querySelector(".profile-dialog-featured").textContent = card.dataset.featured;
+    dialog.querySelector(".profile-dialog-section").textContent = group.querySelector("h2").textContent;
+    const identity = dialog.querySelector(".profile-dialog-identity");
+    identity.textContent = card.dataset.identity || "";
+    identity.hidden = dialog.querySelector(".profile-dialog-identity-label").hidden = !card.dataset.identity;
+
+    const related = profiles.filter(other => other !== card);
+    const sharedAppearance = related.filter(other => other.dataset.featured === card.dataset.featured);
+    const sharedSection = related.filter(other => other.closest(".group") === group);
+    const choices = [...new Set([...sharedAppearance, ...sharedSection])].slice(0, 4);
+    const list = dialog.querySelector(".profile-dialog-related");
+    dialog.querySelector(".profile-dialog-related-label").hidden = !choices.length;
+    list.replaceChildren(...choices.map(other => {
+      const item = document.createElement("li");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = other.querySelector("h3").textContent;
+      button.addEventListener("click", () => showProfile(other));
+      item.append(button);
+      return item;
+    }));
+    if (!dialog.open) dialog.showModal();
+    dialog.querySelector("form button").focus();
+    dialog.scrollTop = 0;
+  }
+
+  for (const button of profileButtons) {
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      opener = button;
+      showProfile(button.closest(".profile"));
+    });
+  }
+  dialog.addEventListener("close", () => opener?.focus());
+}
+
 const form = byId("archive-search");
 const query = byId("query");
 const category = byId("category");
@@ -93,7 +174,7 @@ function filterProfiles() {
     let visible = 0;
     for (const card of group.querySelectorAll(".profile")) {
       card.hidden = Boolean(category.value && group.dataset.group !== category.value)
-        || !matches(query.value, groupName + " " + card.textContent);
+        || !matches(query.value, groupName + " " + profileText(card));
       if (!card.hidden) visible++;
     }
     group.hidden = visible === 0;
@@ -114,7 +195,7 @@ async function loadCatalog(link) {
   const doc = new DOMParser().parseFromString(await response.text(), "text/html");
   const profiles = [...doc.querySelectorAll(".profile")].map(card => ({
     name: card.querySelector("h3").textContent,
-    text: card.closest(".group").querySelector("h2").textContent + " " + card.textContent,
+    text: card.closest(".group").querySelector("h2").textContent + " " + profileText(card),
     url: url + "#" + card.id,
     world: link.textContent
   }));

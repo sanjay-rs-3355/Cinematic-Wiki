@@ -195,3 +195,15 @@ Sources for the 184 portraits added to the character archive. Rights remain with
 - [Tim](https://wikizilla.org/wiki/Tim)
 - [Verdugo](https://wikizilla.org/wiki/Natalia_Verdugo)
 
+
+## Sharper replacement artwork
+
+- [Blade](https://en.as.com/meristation/news/blade-and-david-finchers-take-on-the-90s-classic-n/)
+- [Constantine](https://www.dc.com/blog/2014/05/08/breaking-news-constantines-getting-a-series)
+- [Tiamat](https://wikizilla.org/wiki/Tiamat)
+- [Ford Brody](https://www.adorocinema.com/personalidades/personalidade-82306/fotos/detalhe/?cmediafile=21088088)
+- [Ajak](https://www.marvel.com/watch/digital-series/marvel-101/ajak-marvel-101)
+- [High Evolutionary](https://www.championat.com/cybersport/news-5109195-vazhnyj-personazh-strazhej-galaktiki-3-vyzhil-v-finale-filma.html)
+- [Kraglin](https://marvel.disney.co.jp/movie/gog-vol3/character/kraglin)
+
+Identity details for selected comic characters were cross-referenced with the [Superhero API dataset](https://github.com/akabab/superhero-api).
