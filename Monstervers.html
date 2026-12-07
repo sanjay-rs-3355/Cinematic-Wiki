@@ -1,197 +1,361 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MonsterVerse - Kaiju Wiki</title>
-  <link rel="stylesheet" href="MonsterVerseStyle.css" />
-  <script src="script.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Godzilla, Kong and the titans of the kaiju archive.">
+  <title>MonsterVerse | Cinematic Wiki</title>
+  <link rel="stylesheet" href="wiki.css">
+  <script src="script.js" defer></script>
 </head>
-<body>
-
-  <!-- 🦖 MonsterVerse Video Header -->
-  <header class="video-header">
-    <video autoplay muted loop playsinline class="bg-video">
-      <source src="https://raw.githubusercontent.com/sanjay-rs-3355/Cinematic-Wiki/main/monstervers-img/videoplayback.mp4" type="video/mp4" />
-      Your browser does not support the video tag.
-    </video>
-    <div class="header-content">
-      <h1>MonsterVerse</h1>
-      <nav>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="Marvel.html">Marvel</a></li>
-          <li><a href="Dcu.html">DC</a></li>
-        </ul>
+<body class="monsterverse">
+  <a class="skip-link" href="#archive">Skip to archive</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html">Cinematic Wiki</a>
+      <nav aria-label="Universes">
+        <a href="index.html">Home</a>
+        <a href="Marvel.html">Marvel</a>
+        <a href="Dcu.html">DC</a>
+        <a href="Monstervers.html" aria-current="page">MonsterVerse</a>
       </nav>
+      <button id="theme-toggle" type="button" hidden>Light mode</button>
     </div>
   </header>
-
-  <!-- 🦕 MonsterVerse Titans Card Section -->
   <main>
-    <!-- 🐉 Alpha Titans -->
-    <section>
-      <h2 class="hero-section-title">Alpha Titans</h2>
-      <div class="card-container">
-        <!-- 1 - Godzilla -->
-        <div class="card">
-          <img src="monstervers-img/godzila.webp" alt="Godzilla" />
-          <div class="card-content">
-            <h3>Godzilla</h3>
-            <p>King of Monsters, the ancient alpha predator who rises from the deep to restore balance.</p>
-          </div>
+    <section class="hero">
+      <img class="hero-art" src="monstervers-img/godzila.webp" alt="" fetchpriority="high">
+      <video id="intro" class="hero-art" muted loop playsinline preload="none" data-src="monstervers-img/videoplayback.mp4" aria-hidden="true" hidden></video>
+      <div class="shell hero-copy">
+        <p class="eyebrow">R.S. · Fan archive</p>
+        <h1>MonsterVerse</h1>
+        <p class="hero-description">Explore Godzilla, Kong and the titans of the kaiju archive.</p>
+        <div class="actions">
+          <a class="primary" href="#archive">Browse profiles</a>
+          <button id="intro-toggle" type="button" hidden>Play intro</button>
         </div>
-  
-        <!-- 2 - King Kong -->
-        <div class="card">
-          <img src="monstervers-img/kong.webp" alt="King Kong" />
-          <div class="card-content">
-            <h3>King Kong</h3>
-            <p>Island titan, protector of Skull Island, whose strength and heart rival any foe.</p>
-          </div>
-        </div>
-  
-        <!-- 3 - Ghidorah -->
-        <div class="card">
-          <img src="monstervers-img/king_ghidorah.webp" alt="King Ghidorah" />
-          <div class="card-content">
-            <h3>King Ghidorah</h3>
-            <p>Three-headed golden dragon, Godzilla’s greatest rival and harbinger of destruction.</p>
-          </div>
-        </div>
+        <p id="intro-status" role="status"></p>
       </div>
     </section>
-  
-    <!-- 🦋 Guardians & Support Titans -->
-    <section>
-      <h2 class="hero-section-title">Guardians & Support Titans</h2>
-      <div class="card-container">
-        <div class="card">
-          <img src="monstervers-img/mothra.webp" alt="Mothra" />
-          <div class="card-content">
-            <h3>Mothra</h3>
-            <p>The ethereal queen of the monsters, guardian of life and cosmic balance.</p>
-          </div>
+    <div id="archive" class="shell archive">
+      <form id="archive-search" role="search" hidden>
+        <div class="search-field">
+          <label for="query">Search MonsterVerse</label>
+          <input id="query" type="search" placeholder="Search names, teams, or keywords" autocomplete="off">
         </div>
-  
-        <div class="card">
-          <img src="monstervers-img/rodan.webp" alt="Rodan" />
-          <div class="card-content">
-            <h3>Rodan</h3>
-            <p>Volcanic winged titan, swift as the wind and fierce as the flame.</p>
-          </div>
+        <div class="search-field category-field">
+          <label for="category">Category</label>
+          <select id="category">
+            <option value="">All categories</option>
+            <option value="0">Alpha Titans</option>
+            <option value="1">Guardians &amp; Support Titans</option>
+            <option value="3">Ancient Titans</option>
+            <option value="20">Titan antagonists</option>
+            <option value="21">Allies &amp; Hollow Earth</option>
+            <option value="22">Humans</option>
+            <option value="23">Classic Toho kaiju</option>
+          </select>
         </div>
-      </div>
-    </section>
-  
-    <!-- 🤖 Man-made & Hybrid Titans -->
-    <section>
-      <h2 class="hero-section-title">Man-made & Hybrid Titans</h2>
-      <div class="card-container">
-        <div class="card">
-          <img src="monstervers-img/mechagodzilla.webp" alt="MechaGodzilla" />
-          <div class="card-content">
-            <h3>MechaGodzilla</h3>
-            <p>Human-engineered weapon of ultimate destruction, built from Godzilla’s DNA.</p>
-          </div>
+      </form>
+      <p id="search-status" role="status"></p>
+
+      <section class="group" data-group="0">
+        <h2>Alpha Titans</h2>
+        <div class="grid">
+          <article class="profile" id="profile-1">
+            <img src="monstervers-img/godzila.webp" alt="" loading="lazy" decoding="async" width="320" height="400">
+            <div class="card-copy">
+              <h3>Godzilla</h3>
+              <p>King of Monsters, the ancient alpha predator who rises from the deep to restore balance.</p>
+            </div>
+          </article>
+          <article class="profile" id="profile-2">
+            <img src="monstervers-img/kong.webp" alt="" loading="lazy" decoding="async" width="320" height="400">
+            <div class="card-copy">
+              <h3>King Kong</h3>
+              <p>Island titan, protector of Skull Island, whose strength and heart rival any foe.</p>
+            </div>
+          </article>
         </div>
-  
-        <div class="card">
-          <img src="monstervers-img/shin godzila.jpg" alt="Shin Godzilla" />
-          <div class="card-content">
-            <h3>Shin Godzilla</h3>
-            <p>A terrifying mutation of Godzilla, evolving constantly with nuclear rage.</p>
-          </div>
+      </section>
+      <section class="group" data-group="1">
+        <h2>Guardians &amp; Support Titans</h2>
+        <div class="grid">
+          <article class="profile" id="profile-4">
+            <img src="monstervers-img/mothra.webp" alt="" loading="lazy" decoding="async" width="320" height="400">
+            <div class="card-copy">
+              <h3>Mothra</h3>
+              <p>The ethereal queen of the monsters, guardian of life and cosmic balance.</p>
+            </div>
+          </article>
+          <article class="profile" id="profile-5">
+            <img src="monstervers-img/rodan.webp" alt="" loading="lazy" decoding="async" width="320" height="400">
+            <div class="card-copy">
+              <h3>Rodan</h3>
+              <p>Volcanic winged titan, swift as the wind and fierce as the flame.</p>
+            </div>
+          </article>
         </div>
-  
-        <div class="card">
-          <img src="monstervers-img/gigan.webp" alt="Gigan" />
-          <div class="card-content">
-            <h3>Gigan</h3>
-            <p>Cyborg kaiju with deadly blades and alien origins, a threat from space.</p>
-          </div>
+      </section>
+      <section class="group" data-group="3">
+        <h2>Ancient Titans</h2>
+        <div class="grid">
+          <article class="profile" id="profile-9">
+            <img src="monstervers-img/scylla.webp" alt="" loading="lazy" decoding="async" width="320" height="400">
+            <div class="card-copy">
+              <h3>Scylla</h3>
+              <p>A giant squid-like Titan, emerging from frozen depths to assert primal dominance.</p>
+            </div>
+          </article>
+          <article class="profile" id="profile-10">
+            <img src="monstervers-img/behemoth.webp" alt="" loading="lazy" decoding="async" width="320" height="400">
+            <div class="card-copy">
+              <h3>Behemoth</h3>
+              <p>Mammoth-like protector Titan with tree-trunk arms and the strength of a forest guardian.</p>
+            </div>
+          </article>
+          <article class="profile" id="profile-11">
+            <img src="monstervers-img/methuselah.webp" alt="" loading="lazy" decoding="async" width="320" height="400">
+            <div class="card-copy">
+              <h3>Methuselah</h3>
+              <p>An ancient mountain-backed Titan, embodying the wisdom and age of the Earth itself.</p>
+            </div>
+          </article>
+          <article class="profile" id="profile-12">
+            <img src="monstervers-img/tiamate.webp" alt="" loading="lazy" decoding="async" width="320" height="400">
+            <div class="card-copy">
+              <h3>Tiamat</h3>
+              <p>Serpentine aquatic titan, guardian of deep oceans and natural equilibrium.</p>
+            </div>
+          </article>
         </div>
-      </div>
-    </section>
-  
-    <!-- 🌍 Ancient Titans -->
-    <section>
-      <h2 class="hero-section-title">Ancient Titans</h2>
-      <div class="card-container">
-        <div class="card">
-          <img src="monstervers-img/scylla.webp" alt="Scylla" />
-          <div class="card-content">
-            <h3>Scylla</h3>
-            <p>A giant squid-like Titan, emerging from frozen depths to assert primal dominance.</p>
-          </div>
+      </section>
+      <section class="group" data-group="20">
+        <h2>Titan antagonists</h2>
+        <div class="grid">
+          <article class="profile" id="profile-3">
+            <img src="monstervers-img/king_ghidorah.webp" alt="" loading="lazy" decoding="async" width="320" height="400">
+            <div class="card-copy">
+              <h3>King Ghidorah</h3>
+              <p>Three-headed golden dragon, Godzilla’s greatest rival and harbinger of destruction.</p>
+            </div>
+          </article>
+          <article class="profile" id="profile-6">
+            <img src="monstervers-img/mechagodzilla.webp" alt="" loading="lazy" decoding="async" width="320" height="400">
+            <div class="card-copy">
+              <h3>MechaGodzilla</h3>
+              <p>Human-engineered weapon of ultimate destruction, built from Godzilla’s DNA.</p>
+            </div>
+          </article>
+          <article class="profile" id="profile-13">
+            <img src="monstervers-img/muto.webp" alt="" loading="lazy" decoding="async" width="320" height="400">
+            <div class="card-copy">
+              <h3>MUTO</h3>
+              <p>Massive Unidentified Terrestrial Organisms—parasitic kaiju drawn to nuclear energy.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="skar-king">
+            <div class="card-copy">
+              <h3>Skar King</h3>
+              <p>A tyrant who rules a colony of great apes in Hollow Earth and forces Shimo to fight for him.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="skullcrawlers">
+            <div class="card-copy">
+              <h3>Skullcrawlers</h3>
+              <p>Predatory creatures that emerge from below Skull Island and threaten Kong and its inhabitants.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="warbats">
+            <div class="card-copy">
+              <h3>Warbats</h3>
+              <p>Winged serpents that attack Kong in Hollow Earth.</p>
+            </div>
+          </article>
         </div>
-  
-        <div class="card">
-          <img src="monstervers-img/behemoth.webp" alt="Behemoth" />
-          <div class="card-content">
-            <h3>Behemoth</h3>
-            <p>Mammoth-like protector Titan with tree-trunk arms and the strength of a forest guardian.</p>
-          </div>
+      </section>
+      <section class="group" data-group="21">
+        <h2>Allies &amp; Hollow Earth</h2>
+        <div class="grid">
+          <article class="profile text-profile" id="shimo">
+            <div class="card-copy">
+              <h3>Shimo</h3>
+              <p>An ancient ice titan forced into battle by Skar King.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="suko">
+            <div class="card-copy">
+              <h3>Suko</h3>
+              <p>A young great ape who guides Kong through Hollow Earth.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="doug">
+            <div class="card-copy">
+              <h3>Doug</h3>
+              <p>A reptilian creature seen among the wildlife of Hollow Earth.</p>
+            </div>
+          </article>
         </div>
-  
-        <div class="card">
-          <img src="monstervers-img/methuselah.webp" alt="Methuselah" />
-          <div class="card-content">
-            <h3>Methuselah</h3>
-            <p>An ancient mountain-backed Titan, embodying the wisdom and age of the Earth itself.</p>
-          </div>
+      </section>
+      <section class="group" data-group="22">
+        <h2>Humans</h2>
+        <div class="grid">
+          <article class="profile text-profile" id="jia">
+            <div class="card-copy">
+              <h3>Jia</h3>
+              <p>An Iwi girl who communicates with Kong.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="ilene-andrews">
+            <div class="card-copy">
+              <h3>Ilene Andrews</h3>
+              <p>A Monarch researcher who studies Kong and cares for Jia.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="nathan-lind">
+            <div class="card-copy">
+              <h3>Nathan Lind</h3>
+              <p>A scientist who helps lead an expedition into Hollow Earth.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="bernie-hayes">
+            <div class="card-copy">
+              <h3>Bernie Hayes</h3>
+              <p>A conspiracy podcaster who uncovers secrets at Apex Cybernetics.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="trapper">
+            <div class="card-copy">
+              <h3>Trapper</h3>
+              <p>A veterinarian who treats titans, including Kong.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="ishiro-serizawa">
+            <div class="card-copy">
+              <h3>Ishiro Serizawa</h3>
+              <p>A Monarch scientist who believes Godzilla can restore balance.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="vivienne-graham">
+            <div class="card-copy">
+              <h3>Vivienne Graham</h3>
+              <p>A Monarch scientist who works alongside Serizawa.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="mark-russell">
+            <div class="card-copy">
+              <h3>Mark Russell</h3>
+              <p>A scientist and animal behavior specialist who joins Monarch’s response to Ghidorah.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="emma-russell">
+            <div class="card-copy">
+              <h3>Emma Russell</h3>
+              <p>A scientist whose ORCA device communicates with titans.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="madison-russell">
+            <div class="card-copy">
+              <h3>Madison Russell</h3>
+              <p>Mark and Emma’s daughter, who tries to stop the worldwide titan attacks.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="lee-shaw">
+            <div class="card-copy">
+              <h3>Lee Shaw</h3>
+              <p>A former military officer whose past is tied to Monarch’s early expeditions.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="keiko-miura">
+            <div class="card-copy">
+              <h3>Keiko Miura</h3>
+              <p>A scientist and early Monarch investigator.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="bill-randa">
+            <div class="card-copy">
+              <h3>Bill Randa</h3>
+              <p>A Monarch researcher who helps organize the Skull Island expedition.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="cate-randa">
+            <div class="card-copy">
+              <h3>Cate Randa</h3>
+              <p>A survivor of the San Francisco attack who investigates her family’s connection to Monarch.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="kentaro-randa">
+            <div class="card-copy">
+              <h3>Kentaro Randa</h3>
+              <p>Cate’s half-brother, who joins the search for answers about their father.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="james-conrad">
+            <div class="card-copy">
+              <h3>James Conrad</h3>
+              <p>A tracker hired for the expedition to Skull Island.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="mason-weaver">
+            <div class="card-copy">
+              <h3>Mason Weaver</h3>
+              <p>A photographer who encounters Kong during the Skull Island expedition.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="walter-simmons">
+            <div class="card-copy">
+              <h3>Walter Simmons</h3>
+              <p>The Apex Cybernetics executive behind the Mechagodzilla project.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="alan-jonah">
+            <div class="card-copy">
+              <h3>Alan Jonah</h3>
+              <p>A mercenary who helps unleash Ghidorah and other titans.</p>
+            </div>
+          </article>
         </div>
-  
-        <div class="card">
-          <img src="monstervers-img/tiamate.webp" alt="Tiamat" />
-          <div class="card-content">
-            <h3>Tiamat</h3>
-            <p>Serpentine aquatic titan, guardian of deep oceans and natural equilibrium.</p>
-          </div>
+      </section>
+      <section class="group" data-group="23">
+        <h2>Classic Toho kaiju</h2>
+        <div class="grid">
+          <article class="profile" id="profile-7">
+            <img src="monstervers-img/shin godzila.jpg" alt="" loading="lazy" decoding="async" width="320" height="400">
+            <div class="card-copy">
+              <h3>Shin Godzilla</h3>
+              <p>A terrifying mutation of Godzilla, evolving constantly with nuclear rage.</p>
+            </div>
+          </article>
+          <article class="profile" id="profile-8">
+            <img src="monstervers-img/gigan.webp" alt="" loading="lazy" decoding="async" width="320" height="400">
+            <div class="card-copy">
+              <h3>Gigan</h3>
+              <p>Cyborg kaiju with deadly blades and alien origins, a threat from space.</p>
+            </div>
+          </article>
+          <article class="profile" id="profile-14">
+            <img src="monstervers-img/destoroyah.webp" alt="" loading="lazy" decoding="async" width="320" height="400">
+            <div class="card-copy">
+              <h3>Destoroyah</h3>
+              <p>Mutated crustacean kaiju, born of oxygen destroyer and bent on annihilation.</p>
+            </div>
+          </article>
         </div>
-      </div>
-    </section>
-  
-    <!-- ☠️ Destructive Titans -->
-    <section>
-      <h2 class="hero-section-title">Destructive Titans</h2>
-      <div class="card-container">
-        <div class="card">
-          <img src="monstervers-img/muto.webp" alt="MUTO" />
-          <div class="card-content">
-            <h3>MUTO</h3>
-            <p>Massive Unidentified Terrestrial Organisms—parasitic kaiju drawn to nuclear energy.</p>
-          </div>
-        </div>
-  
-        <div class="card">
-          <img src="monstervers-img/destoroyah.webp" alt="Destoroyah" />
-          <div class="card-content">
-            <h3>Destoroyah</h3>
-            <p>Mutated crustacean kaiju, born of oxygen destroyer and bent on annihilation.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-  <!-- 🧠 FRIDAY Assistant -->
-  <div id="friday-toggle">🤖</div>
-  <div id="friday-panel">
-    <h4>FRIDAY Assistant</h4>
-    <div id="chatbox"></div>
-    <input type="text" id="userInput" placeholder="Ask me something..." />
-    <button onclick="handleQuery()">Send</button>
-    <button onclick="startListening()">🎤</button>
-    <div class="friday-controls">
-      <label for="volumeControl">🔊</label>
-      <input type="range" id="volumeControl" min="0" max="1" step="0.1" value="0.5" />
+      </section>
     </div>
-  </div>
-
-  <!-- 🦶 Footer -->
-  <footer>
-    <p>&copy; 2025 Kaiju Wiki | MonsterVerse</p>
-  </footer>
-
+  </main>
+  <footer class="shell">Cinematic Wiki · A fan project by R.S. <a href="https://www.legendary.com/film/godzilla-x-kong-the-new-empire/">Legendary’s MonsterVerse</a></footer>
+  <button id="friday-toggle" type="button" aria-expanded="false" aria-controls="friday-panel" hidden>FRIDAY</button>
+  <section id="friday-panel" aria-labelledby="friday-title" hidden>
+    <div class="panel-heading"><h2 id="friday-title">FRIDAY</h2><button id="friday-close" type="button">Close</button></div>
+    <div id="chatbox" role="log" aria-label="Conversation"></div>
+    <form id="friday-form">
+      <label for="userInput">Ask about a character or topic</label>
+      <input type="text" id="userInput" required>
+      <div class="actions"><button type="submit">Send</button><button id="mic" type="button" hidden>Use microphone</button></div>
+      <label id="voice-control" hidden>Voice volume <input type="range" id="volumeControl" min="0" max="1" step="0.1" value="0.5"></label>
+    </form>
+    <p id="friday-status" role="status"></p>
+  </section>
 </body>
 </html>
