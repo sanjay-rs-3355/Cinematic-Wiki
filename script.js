@@ -11,63 +11,62 @@ function matches(query, text) {
   return words.every(word => haystack.includes(word));
 }
 
-const themeButton = byId("theme-toggle");
-const root = document.documentElement;
-const preferredTheme = matchMedia("(prefers-color-scheme: light)");
-let savedTheme;
-try {
-  savedTheme = localStorage.getItem("wiki-theme");
-} catch {
-  // Theme controls still work when browser storage is unavailable.
-}
-
-function applyTheme(theme) {
-  root.dataset.theme = theme;
-  themeButton.textContent = theme === "light" ? "Dark mode" : "Light mode";
-}
-
-applyTheme(savedTheme || (preferredTheme.matches ? "light" : "dark"));
-themeButton.hidden = false;
-preferredTheme.addEventListener("change", event => {
-  if (!savedTheme) applyTheme(event.matches ? "light" : "dark");
-});
-themeButton.addEventListener("click", () => {
-  savedTheme = root.dataset.theme === "light" ? "dark" : "light";
-  applyTheme(savedTheme);
-  try {
-    localStorage.setItem("wiki-theme", savedTheme);
-  } catch {
-    // The current page keeps the selected theme.
-  }
-});
-
 const intro = byId("intro");
 const introButton = byId("intro-toggle");
-introButton.hidden = false;
-introButton.addEventListener("click", async () => {
-  const status = byId("intro-status");
-  status.textContent = "";
-  if (!intro.paused) {
-    intro.pause();
-    intro.hidden = true;
-    introButton.textContent = "Play intro";
-    return;
-  }
+const introStatus = byId("intro-status");
 
+async function playIntro() {
   introButton.disabled = true;
+  introStatus.textContent = "";
   try {
     if (!intro.getAttribute("src")) intro.src = intro.dataset.src;
     await intro.play();
-    intro.hidden = false;
     introButton.textContent = "Pause intro";
-  } catch {
-    intro.removeAttribute("src");
-    intro.load();
-    status.textContent = "The intro video could not be played.";
+  } catch (error) {
+    if (error.name !== "NotAllowedError") {
+      intro.removeAttribute("src");
+      intro.load();
+      introStatus.textContent = "The intro video could not be played.";
+    }
   } finally {
     introButton.disabled = false;
   }
+}
+
+introButton.hidden = false;
+introButton.addEventListener("click", () => {
+  if (intro.paused) {
+    playIntro();
+  } else {
+    intro.pause();
+    introButton.textContent = "Play intro";
+  }
 });
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) playIntro();
+
+const title = byId("animatedTitle");
+if (title && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const name = title.textContent;
+  title.setAttribute("aria-label", name);
+  title.replaceChildren(...Array.from(name, (character, index) => {
+    const letter = document.createElement("span");
+    letter.className = "char";
+    letter.setAttribute("aria-hidden", "true");
+    letter.style.animationDelay = index * 0.1 + "s";
+    letter.textContent = character === " " ? "\u00a0" : character;
+    return letter;
+  }));
+}
+
+for (const card of document.querySelectorAll(".profile[tabindex]")) {
+  card.addEventListener("click", () => card.classList.toggle("active"));
+  card.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      card.classList.toggle("active");
+    }
+  });
+}
 
 const groups = [...document.querySelectorAll("[data-group]")];
 const form = byId("archive-search");
