@@ -1,227 +1,275 @@
-document.addEventListener("DOMContentLoaded", () => {
-  // 1. Scroll-based fade in using Intersection Observer
-  const sections = document.querySelectorAll(".fade-section");
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.style.animation = "fadeUp 1.2s ease-out forwards";
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1 });
-    sections.forEach(section => {
-      section.style.opacity = 0;
-      observer.observe(section);
-    });
-  }
+const byId = id => document.getElementById(id);
 
-  // 2. Card toggle on click
-  document.querySelectorAll(".card").forEach(card =>
-    card.addEventListener("click", () => card.classList.toggle("active"))
-  );
+function normalize(text) {
+  return text.toLowerCase().normalize("NFKD")
+    .replace(/\p{Mark}/gu, "").replace(/[^a-z0-9]+/g, " ").trim();
+}
 
-  // 3. Load voices for speech synthesis with fallback
-  function loadVoices() {
-    const voices = speechSynthesis.getVoices();
-    window.selectedVoice =
-      voices.find(v => /Google US English/i.test(v.name)) ||
-      voices.find(v => /Microsoft Aria/i.test(v.name)) ||
-      voices.find(v => /Samantha/i.test(v.name)) ||
-      voices.find(v => v.lang === "en-US" && v.localService) ||
-      voices[0] || null;
-  }
-  speechSynthesis.onvoiceschanged = loadVoices;
-  loadVoices();
+function matches(query, text) {
+  const words = normalize(query).split(" ");
+  const haystack = normalize(text);
+  return words.every(word => haystack.includes(word));
+}
 
-  // 4. FRIDAY Assistant panel toggle
-  const toggleBtn = document.getElementById("friday-toggle");
-  const fridayPanel = document.getElementById("friday-panel");
-  if (toggleBtn && fridayPanel) {
-    toggleBtn.addEventListener("click", () => {
-      fridayPanel.style.display = (fridayPanel.style.display === "flex") ? "none" : "flex";
-    });
-  }
+const themeButton = byId("theme-toggle");
+const root = document.documentElement;
+const preferredTheme = matchMedia("(prefers-color-scheme: light)");
+let savedTheme;
+try {
+  savedTheme = localStorage.getItem("wiki-theme");
+} catch {
+  // Theme controls still work when browser storage is unavailable.
+}
 
-  // 5. Handle Enter key on user input for chat
-  const userInput = document.getElementById("userInput");
-  if (userInput) {
-    userInput.addEventListener("keydown", e => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        handleQuery();
-      }
-    });
-  }
+function applyTheme(theme) {
+  root.dataset.theme = theme;
+  themeButton.textContent = theme === "light" ? "Dark mode" : "Light mode";
+}
 
-  // 6. Send button for chat
-  const sendBtn = document.getElementById("sendBtn");
-  if (sendBtn) {
-    sendBtn.addEventListener("click", () => handleQuery());
-  }
-
-  // 7. Speech input button for chat (mic)
-  const micBtn = document.getElementById("micBtn");
-  if (micBtn) {
-    micBtn.addEventListener("click", () => startListening());
-  }
-
-  // 8. Search functionality
-  const searchBtn = document.getElementById("searchBtn");
-  const searchInput = document.getElementById("searchInput");
-  if (searchBtn && searchInput) {
-    // Click handler
-    searchBtn.addEventListener("click", () => {
-      performSearch(searchInput.value);
-    });
-    // Also allow Enter key on search input to trigger search
-    searchInput.addEventListener("keydown", e => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        performSearch(searchInput.value);
-      }
-    });
-  }
-
-  // 9. Animate the title characters with delay
-  const title = document.getElementById("animatedTitle");
-  if (title) {
-    const text = title.textContent.trim();
-    title.innerHTML = text.split('').map((ch, i) =>
-      `<span class="char" style="animation-delay:${(i * 0.1).toFixed(2)}s">${ch === ' ' ? '&nbsp;' : ch}</span>`
-    ).join('');
-  }
+applyTheme(savedTheme || (preferredTheme.matches ? "light" : "dark"));
+themeButton.hidden = false;
+preferredTheme.addEventListener("change", event => {
+  if (!savedTheme) applyTheme(event.matches ? "light" : "dark");
 });
-
-// Speak function with volume and voice
-function speak(text) {
-  const volumeControl = document.getElementById("volumeControl");
-  const volume = volumeControl ? parseFloat(volumeControl.value) : 1;
-  const utter = new SpeechSynthesisUtterance(text);
-  utter.voice = window.selectedVoice || null;
-  utter.volume = isNaN(volume) ? 1 : volume;
-  utter.rate = Math.random() < 0.5 ? 1.1 : 0.95;
-  utter.pitch = Math.random() < 0.5 ? 1.2 : 0.9;
-  utter.lang = "en-US";
-  window.speechSynthesis.cancel();
-  window.speechSynthesis.speak(utter);
-}
-
-// Typewriter effect for AI replies
-function typeReply(text, element, delay = 30) {
-  element.textContent = "";
-  let i = 0;
-  const interval = setInterval(() => {
-    if (i < text.length) {
-      element.textContent += text.charAt(i++);
-    } else {
-      clearInterval(interval);
-    }
-  }, delay);
-}
-
-// Handle user query for chat
-async function handleQuery() {
-  const inputElem = document.getElementById("userInput");
-  const input = inputElem?.value.trim();
-  if (!input) return;
-
-  const chatbox = document.getElementById("chatbox");
-
-  // Show user message
-  const userMsg = document.createElement("p");
-  userMsg.textContent = "🧑 " + input;
-  chatbox.appendChild(userMsg);
-
-  // AI reply container
-  const aiMsg = document.createElement("p");
-  aiMsg.classList.add("ai-msg");
-  aiMsg.textContent = "🤖 ";
-  chatbox.appendChild(aiMsg);
-
+themeButton.addEventListener("click", () => {
+  savedTheme = root.dataset.theme === "light" ? "dark" : "light";
+  applyTheme(savedTheme);
   try {
-    const summary = await fetchWikiSummary(input);
-    typeReply(summary, aiMsg);
-    speak(summary);
+    localStorage.setItem("wiki-theme", savedTheme);
   } catch {
-    const errorMsg = "Sorry, I couldn't find info on that.";
-    aiMsg.textContent += errorMsg;
-    speak(errorMsg);
+    // The current page keeps the selected theme.
   }
-
-  inputElem.value = "";
-  chatbox.scrollTop = chatbox.scrollHeight;
-}
-
-// Fetch summary extract from Wikipedia REST API
-async function fetchWikiSummary(query) {
-  const url = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(query)}`;
-  const response = await fetch(url);
-  if (!response.ok) throw new Error("No Wikipedia article found");
-  const data = await response.json();
-  return data.extract || "No summary available.";
-}
-
-// Start speech recognition for voice input
-function startListening() {
-  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SpeechRecognition) {
-    alert("Browser doesn't support voice input.");
-    return;
-  }
-
-  const recognition = new SpeechRecognition();
-  recognition.lang = "en-US";
-  recognition.interimResults = false;
-  recognition.maxAlternatives = 1;
-
-  recognition.onresult = event => {
-    const transcript = event.results[0][0].transcript;
-    const inputElem = document.getElementById("userInput");
-    if (inputElem) {
-      inputElem.value = transcript;
-      handleQuery();
-    }
-  };
-
-  recognition.onerror = event => {
-    alert("Mic error: " + event.error);
-  };
-
-  recognition.start();
-}
-
-// Search function with redirect logic
-function performSearch(query) {
-  const cleanQuery = query.trim().toLowerCase();
-  if (!cleanQuery) {
-    alert("Please enter a search term.");
-    return;
-  }
-  if (cleanQuery.includes("marvel")) {
-    window.location.href = "marvel.html";
-  } else if (cleanQuery.includes("dc")) {
-    window.location.href = "dcu.html";
-  } else if (["monster", "godzilla", "kong"].some(term => cleanQuery.includes(term))) {
-    window.location.href = "monstervers.html";
-  } else {
-    alert("No results found. Try searching for Marvel, DC, or MonsterVerse.");
-  }
-}
-document.addEventListener("DOMContentLoaded", () => {
-  const toggleBtn = document.getElementById("friday-toggle");
-  const fridayPanel = document.getElementById("friday-panel");
-
-  toggleBtn.addEventListener("click", () => {
-    fridayPanel.classList.toggle("show");
-  });
 });
-function showSection(type) {
-  document.getElementById("selection-screen").style.display = "none";
 
-  if (type === 'heroes') {
-    document.getElementById("hero-sections").style.display = "block";
-  } else if (type === 'villains') {
-    document.getElementById("villain-sections").style.display = "block";
+const intro = byId("intro");
+const introButton = byId("intro-toggle");
+introButton.hidden = false;
+introButton.addEventListener("click", async () => {
+  const status = byId("intro-status");
+  status.textContent = "";
+  if (!intro.paused) {
+    intro.pause();
+    intro.hidden = true;
+    introButton.textContent = "Play intro";
+    return;
   }
+
+  introButton.disabled = true;
+  try {
+    if (!intro.getAttribute("src")) intro.src = intro.dataset.src;
+    await intro.play();
+    intro.hidden = false;
+    introButton.textContent = "Pause intro";
+  } catch {
+    intro.removeAttribute("src");
+    intro.load();
+    status.textContent = "The intro video could not be played.";
+  } finally {
+    introButton.disabled = false;
+  }
+});
+
+const groups = [...document.querySelectorAll("[data-group]")];
+const form = byId("archive-search");
+const query = byId("query");
+const category = byId("category");
+const searchStatus = byId("search-status");
+form.hidden = false;
+
+function filterProfiles() {
+  let count = 0;
+  for (const group of groups) {
+    const groupName = group.querySelector("h2").textContent;
+    let visible = 0;
+    for (const card of group.querySelectorAll(".profile")) {
+      card.hidden = Boolean(category.value && group.dataset.group !== category.value)
+        || !matches(query.value, groupName + " " + card.textContent);
+      if (!card.hidden) visible++;
+    }
+    group.hidden = visible === 0;
+    count += visible;
+  }
+  searchStatus.textContent = count ? count + (count === 1 ? " profile" : " profiles") : "No matching profiles.";
+}
+
+const worlds = [...document.querySelectorAll("nav a:not([aria-current])")]
+  .filter(link => link.getAttribute("href") !== "index.html");
+const cachedCatalogs = new Map();
+
+async function loadCatalog(link) {
+  const url = link.getAttribute("href");
+  if (cachedCatalogs.has(url)) return cachedCatalogs.get(url);
+  const response = await fetch(url);
+  if (!response.ok) throw new Error("Archive unavailable");
+  const doc = new DOMParser().parseFromString(await response.text(), "text/html");
+  const profiles = [...doc.querySelectorAll(".profile")].map(card => ({
+    name: card.querySelector("h3").textContent,
+    text: card.closest(".group").querySelector("h2").textContent + " " + card.textContent,
+    url: url + "#" + card.id,
+    world: link.textContent
+  }));
+  if (!profiles.length) throw new Error("Archive is empty");
+  cachedCatalogs.set(url, profiles);
+  return profiles;
+}
+
+if (category) {
+  query.addEventListener("input", filterProfiles);
+  category.addEventListener("change", filterProfiles);
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    filterProfiles();
+  });
+  filterProfiles();
+} else {
+  const results = byId("search-results");
+  let revision = 0;
+  query.addEventListener("input", () => {
+    revision++;
+    results.hidden = true;
+    searchStatus.textContent = "";
+  });
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    const request = ++revision;
+    const term = query.value.trim();
+    results.replaceChildren();
+    results.hidden = true;
+    if (!normalize(term)) {
+      searchStatus.textContent = "Enter a character, team, or universe.";
+      return;
+    }
+    searchStatus.textContent = "Searching the archives…";
+    const catalogs = await Promise.allSettled(worlds.map(loadCatalog));
+    if (request !== revision) return;
+    const profiles = catalogs.flatMap(result => result.status === "fulfilled" ? result.value : []);
+    const found = profiles.filter(profile => matches(term, profile.world + " " + profile.text));
+    found.sort((a, b) => Number(matches(term, b.name)) - Number(matches(term, a.name)));
+    for (const profile of found) {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = profile.url;
+      link.textContent = profile.name + " · " + profile.world;
+      item.append(link);
+      results.append(item);
+    }
+    const unavailable = catalogs.filter(result => result.status === "rejected").length;
+    results.hidden = !found.length;
+    const count = found.length ? found.length + (found.length === 1 ? " match." : " matches.") : "No matching profiles.";
+    searchStatus.textContent = count + (unavailable ? " Some archives could not be loaded. Try again." : "");
+  });
+}
+
+const fridayToggle = byId("friday-toggle");
+const fridayPanel = byId("friday-panel");
+const fridayForm = byId("friday-form");
+const chat = byId("chatbox");
+const chatInput = byId("userInput");
+const fridayStatus = byId("friday-status");
+const volume = byId("volumeControl");
+const canSpeak = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+const mic = byId("mic");
+const send = fridayForm.querySelector('[type="submit"]');
+fridayToggle.hidden = false;
+byId("voice-control").hidden = !canSpeak;
+mic.hidden = !Recognition;
+
+function toggleFriday(open) {
+  fridayPanel.hidden = !open;
+  fridayToggle.setAttribute("aria-expanded", String(open));
+  if (open) {
+    chatInput.focus();
+  } else {
+    if (canSpeak) speechSynthesis.cancel();
+    fridayToggle.focus();
+  }
+}
+
+fridayToggle.addEventListener("click", () => toggleFriday(fridayPanel.hidden));
+byId("friday-close").addEventListener("click", () => toggleFriday(false));
+fridayPanel.addEventListener("keydown", event => {
+  if (event.key === "Escape") toggleFriday(false);
+});
+
+function appendMessage(text, source) {
+  const message = document.createElement("p");
+  message.textContent = text;
+  if (source) {
+    const link = document.createElement("a");
+    link.href = source;
+    link.textContent = "Wikipedia article";
+    message.append(" ", link);
+  }
+  chat.append(message);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+fridayForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  const term = chatInput.value.trim();
+  if (!term || send.disabled) return;
+  chatInput.value = "";
+  appendMessage("You: " + term);
+  send.disabled = true;
+  fridayStatus.textContent = "Looking up " + term + "…";
+  try {
+    const localCard = [...document.querySelectorAll(".profile")].find(card =>
+      normalize(card.querySelector("h3").textContent) === normalize(term)
+    );
+    let answer;
+    let source;
+    if (localCard) {
+      answer = localCard.querySelector("p").textContent;
+    } else {
+      const route = "https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(term);
+      const response = await fetch(route, { signal: AbortSignal.timeout(12000) });
+      if (!response.ok) throw new Error("Summary unavailable");
+      const data = await response.json();
+      if (!data.extract) throw new Error("Missing summary");
+      answer = data.extract;
+      source = "https://en.wikipedia.org/wiki/" + encodeURIComponent(data.titles?.canonical || term);
+    }
+    appendMessage("FRIDAY: " + answer, source);
+    if (canSpeak && !fridayPanel.hidden && Number(volume.value) > 0) {
+      const utterance = new SpeechSynthesisUtterance(answer);
+      utterance.volume = Number(volume.value);
+      utterance.lang = "en-US";
+      speechSynthesis.cancel();
+      speechSynthesis.speak(utterance);
+    }
+  } catch {
+    appendMessage("FRIDAY: I couldn’t load a summary. Try a full character name or try again later.");
+  } finally {
+    send.disabled = false;
+    fridayStatus.textContent = "";
+  }
+});
+
+if (Recognition) {
+  const recognizer = new Recognition();
+  recognizer.lang = "en-US";
+  let speechError = false;
+  recognizer.addEventListener("result", event => {
+    chatInput.value = event.results[0][0].transcript;
+    if (!fridayPanel.hidden) fridayForm.requestSubmit();
+  });
+  recognizer.addEventListener("error", () => {
+    speechError = true;
+    fridayStatus.textContent = "Microphone unavailable. You can still type your question.";
+  });
+  recognizer.addEventListener("end", () => {
+    mic.disabled = false;
+    if (!speechError && !send.disabled) fridayStatus.textContent = "";
+  });
+  mic.addEventListener("click", () => {
+    speechError = false;
+    try {
+      recognizer.start();
+      mic.disabled = true;
+      fridayStatus.textContent = "Listening…";
+    } catch {
+      fridayStatus.textContent = "Microphone unavailable. You can still type your question.";
+    }
+  });
 }

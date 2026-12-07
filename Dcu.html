@@ -1,108 +1,518 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DC Universe - Kaiju Wiki</title>
-  <link rel="stylesheet" href="DcStyle.css" />
-  <script src="script.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Meet the Justice League, the Teen Titans and the heroes of Gotham.">
+  <title>DC Universe | Cinematic Wiki</title>
+  <link rel="stylesheet" href="wiki.css">
+  <script src="script.js" defer></script>
 </head>
-<body>
-  <header class="video-header">
-    <video autoplay muted loop playsinline class="bg-video">
-      <source src="https://raw.githubusercontent.com/sanjay-rs-3355/Cinematic-Wiki/main/dcu-img/DC-Comics-Intro.mp4" type="video/mp4" />
-      Your browser does not support the video tag.
-    </video>
-    <div class="header-content">
-      <h1>DC Universe</h1>
-      <nav>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="Marvel.html">Marvel</a></li>
-          <li><a href="Monstervers.html">MonsterVerse</a></li>
-        </ul>
+<body class="dc">
+  <a class="skip-link" href="#archive">Skip to archive</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html">Cinematic Wiki</a>
+      <nav aria-label="Universes">
+        <a href="index.html">Home</a>
+        <a href="Marvel.html">Marvel</a>
+        <a href="Dcu.html" aria-current="page">DC</a>
+        <a href="Monstervers.html">MonsterVerse</a>
       </nav>
+      <button id="theme-toggle" type="button" hidden>Light mode</button>
     </div>
   </header>
   <main>
-    <!-- 🔴 Justice League -->
-    <section>
-      <h2 class="hero-section-title">Justice League</h2>
-      <div class="card-container">
-        <div class="card"><img src="dcu-img/superman.jpg" /><div class="card-content"><h3>Superman</h3><p>The Man of Steel. A symbol of hope, truth, and justice.</p></div></div>
-        <div class="card"><img src="dcu-img/batman.webp" alt="Batman" /><div class="card-content"><h3>Batman</h3><p>The Dark Knight of Gotham. A strategist and relentless crimefighter.</p></div></div>
-        <div class="card"><img src="dcu-img/wonder woman.jpg" alt="Wonder Woman" /><div class="card-content"><h3>Wonder Woman</h3><p>Warrior princess and ambassador of peace, blessed by the gods.</p></div></div>
-        <div class="card"><img src="dcu-img/flash (2).jpg" alt="The Flash" /><div class="card-content"><h3>The Flash</h3><p>Fastest man alive, protector of the timeline and Central City.</p></div></div>
-        <div class="card"><img src="dcu-img/aquman.jpg" alt="Aquaman" /><div class="card-content"><h3>Aquaman</h3><p>King of Atlantis, master of the seas and bridge between two worlds.</p></div></div>
-        <div class="card"><img src="dcu-img/cyborg.jpg" alt="Cyborg" /><div class="card-content"><h3>Cyborg</h3><p>Half man, half machine. Fights with heart and cutting-edge tech.</p></div></div>
-        <div class="card"><img src="dcu-img/green lantern.jpg" alt="Green Lantern" /><div class="card-content"><h3>Green Lantern</h3><p>Galactic guardian powered by will and the Green Power Ring.</p></div></div>
-        <div class="card"><img src="dcu-img/shazam.jpg" alt="Shazam" /><div class="card-content"><h3>Shazam</h3><p>A boy who becomes a magic-powered adult superhero by shouting 'SHAZAM!'</p></div></div>
+    <section class="hero">
+      <img class="hero-art" src="dcu-img/batman.webp" alt="" fetchpriority="high">
+      <video id="intro" class="hero-art" muted loop playsinline preload="none" data-src="dcu-img/DC-Comics-Intro.mp4" aria-hidden="true" hidden></video>
+      <div class="shell hero-copy">
+        <p class="eyebrow">R.S. · Fan archive</p>
+        <h1>DC Universe</h1>
+        <p class="hero-description">Meet the Justice League, the Teen Titans and the heroes of Gotham.</p>
+        <div class="actions">
+          <a class="primary" href="#archive">Browse profiles</a>
+          <button id="intro-toggle" type="button" hidden>Play intro</button>
+        </div>
+        <p id="intro-status" role="status"></p>
       </div>
     </section>
-  
-    <!-- ✨ Magic & Mystic Heroes -->
-    <section>
-      <h2 class="hero-section-title">Magic & Mystic Heroes</h2>
-      <div class="card-container">
-        <div class="card"><img src="dcu-img/zatznna.webp" alt="Zatanna" /><div class="card-content"><h3>Zatanna</h3><p>Magical stage performer with real sorcery, defender of mystic realms.</p></div></div>
-        <div class="card"><img src="dcu-img/john-constantine.jpg" alt="Constantine" /><div class="card-content"><h3>Constantine</h3><p>Occult detective and trickster who walks the line between light and dark.</p></div></div>
-        <div class="card"><img src="dcu-img/dr-fate.jpg" alt="Doctor Fate" /><div class="card-content"><h3>Doctor Fate</h3><p>Lord of Order wielding powerful ancient magic through the Helmet of Nabu.</p></div></div>
-        <div class="card"><img src="dcu-img/enchantress.jpg" alt="Enchantress" /><div class="card-content"><h3>Enchantress</h3><p>Powerful sorceress with a dark alter ego, wielding chaotic magic with immense potential.</p></div></div>
-      </div>
-    </section>
-  
-    <!-- 🦸 Street-Level Heroes -->
-    <section>
-      <h2 class="hero-section-title">Street-Level Heroes</h2>
-      <div class="card-container">
-        <div class="card"><img src="dcu-img/batgirl.jpg" alt="Batgirl" /><div class="card-content"><h3>Batgirl</h3><p>Smart, tough, and tech-savvy defender of Gotham.</p></div></div>
-        <div class="card"><img src="dcu-img/nightwing.webp" alt="Nightwing" /><div class="card-content"><h3>Nightwing</h3><p>Former Robin, now solo vigilante with acrobatics and leadership skills.</p></div></div>
-        <div class="card"><img src="dcu-img/Black Canary.jpg" alt="Black Canary" /><div class="card-content"><h3>Black Canary</h3><p>Expert martial artist and sonic scream wielder.</p></div></div>
-        <div class="card"><img src="dcu-img/green-arrow.jpg" alt="Green Arrow" /><div class="card-content"><h3>Green Arrow</h3><p>Billionaire archer with trick arrows and a passion for justice.</p></div></div>
-        <div class="card"><img src="dcu-img/bluebeetle.webp" alt="Blue Beetle" /><div class="card-content"><h3>Blue Beetle</h3><p>Young hero fused with alien tech, creating a high-tech exosuit.</p></div></div>
-      </div>
-    </section>
-  
-    <!-- 🔶 Teen Titans -->
-    <section>
-      <h2 class="hero-section-title">Teen Titans</h2>
-      <div class="card-container">
-        <div class="card"><img src="dcu-img/starfire.jpg" alt="Starfire" /><div class="card-content"><h3>Starfire</h3><p>Alien warrior with solar blasts and a fierce heart.</p></div></div>
-        <div class="card"><img src="dcu-img/beastboy.webp" alt="Beast Boy" /><div class="card-content"><h3>Beast Boy</h3><p>Green shapeshifter who can become any animal.</p></div></div>
-        <div class="card"><img src="dcu-img/raven.webp" alt="Raven" /><div class="card-content"><h3>Raven</h3><p>Mystic empath fighting to control her dark powers.</p></div></div>
-        <div class="card"><img src="dcu-img/robin.webp" alt="Robin" /><div class="card-content"><h3>Robin</h3><p>Young protégé of Batman, trained in stealth and combat.</p></div></div>
-      </div>
-    </section>
-  
-    <!-- 🚀 Other Heroes -->
-    <section>
-      <h2 class="hero-section-title">Other Heroes</h2>
-      <div class="card-container">
-        <div class="card"><img src="dcu-img/martian manhunter.webp" alt="Martian Manhunter" /><div class="card-content"><h3>Martian Manhunter</h3><p>Alien telepath and shapeshifter from Mars, with a deep moral code.</p></div></div>
-        <div class="card"><img src="dcu-img/hawkman&hackwomen.jpg" alt="Hawkman and Hawkwoman" /><div class="card-content"><h3>Hawkman & Hawkwoman</h3><p>Reincarnated champions wielding flight, strength, and ancient cosmic wisdom.</p></div></div>
-        <div class="card"><img src="dcu-img/static_shock.jpg" alt="Static Shock" /><div class="card-content"><h3>Static Shock</h3><p>Teen hero who manipulates electricity to shock crime.</p></div></div>
-        <div class="card"><img src="dcu-img/firestorm.webp" alt="Firestorm" /><div class="card-content"><h3>Firestorm</h3><p>Nuclear-powered fusion of two minds into one explosive hero.</p></div></div>
-        <div class="card"><img src="dcu-img/atom.webp" alt="The Atom" /><div class="card-content"><h3>The Atom</h3><p>Quantum-powered hero who shrinks to subatomic size.</p></div></div>
-        <div class="card"><img src="dcu-img/Booster Gold.webp" alt="Booster Gold" /><div class="card-content"><h3>Booster Gold</h3><p>Time-traveling hero obsessed with fame but grows into greatness.</p></div></div>
-      </div>
-    </section>
-  </main>
+    <div id="archive" class="shell archive">
+      <form id="archive-search" role="search" hidden>
+        <div class="search-field">
+          <label for="query">Search DC</label>
+          <input id="query" type="search" placeholder="Search names, teams, or keywords" autocomplete="off">
+        </div>
+        <div class="search-field category-field">
+          <label for="category">Category</label>
+          <select id="category">
+            <option value="">All categories</option>
+            <option value="0">Justice League</option>
+            <option value="1">Magic &amp; Mystic Heroes</option>
+            <option value="2">Street-Level Heroes</option>
+            <option value="3">Teen Titans</option>
+            <option value="4">Other Heroes</option>
+            <option value="20">Villains</option>
+            <option value="21">More heroes</option>
+            <option value="22">Antiheroes &amp; rivals</option>
+          </select>
+        </div>
+      </form>
+      <p id="search-status" role="status"></p>
 
-  <div id="friday-toggle">🤖</div>
-  <div id="friday-panel">
-    <h4>FRIDAY Assistant</h4>
-    <div id="chatbox"></div>
-    <input type="text" id="userInput" placeholder="Ask me something..." />
-    <button onclick="handleQuery()">Send</button>
-    <button onclick="startListening()">🎤</button>
-    <div class="friday-controls">
-      <label for="volumeControl">🔊</label>
-      <input type="range" id="volumeControl" min="0" max="1" step="0.1" value="0.5" />
+      <section class="group" data-group="0">
+        <h2>Justice League</h2>
+        <div class="grid">
+          <article class="profile" id="profile-1">
+            <img src="dcu-img/superman.jpg" alt="" loading="lazy" decoding="async" width="320" height="400">
+            <div class="card-copy">
+              <h3>Superman</h3>
+              <p>The Man of Steel. A symbol of hope, truth, and justice.</p>
+            </div>
+          </article>
+          <article class="profile" id="profile-2">
+            <img src="dcu-img/batman.webp" alt="" loading="lazy" decoding="async" width="320" height="400">
+            <div class="card-copy">
+              <h3>Batman</h3>
+              <p>The Dark Knight of Gotham. A strategist and relentless crimefighter.</p>
+            </div>
+          </article>
+          <article class="profile" id="profile-3">
+            <img src="dcu-img/wonder woman.jpg" alt="" loading="lazy" decoding="async" width="320" height="400">
+            <div class="card-copy">
+              <h3>Wonder Woman</h3>
+              <p>Warrior princess and ambassador of peace, blessed by the gods.</p>
+            </div>
+          </article>
+          <article class="profile" id="profile-4">
+            <img src="dcu-img/flash (2).jpg" alt="" loading="lazy" decoding="async" width="320" height="400">
+            <div class="card-copy">
+              <h3>The Flash</h3>
+              <p>Fastest man alive, protector of the timeline and Central City.</p>
+            </div>
+          </article>
+          <article class="profile" id="profile-5">
+            <img src="dcu-img/aquman.jpg" alt="" loading="lazy" decoding="async" width="320" height="400">
+            <div class="card-copy">
+              <h3>Aquaman</h3>
+              <p>King of Atlantis, master of the seas and bridge between two worlds.</p>
+            </div>
+          </article>
+          <article class="profile" id="profile-6">
+            <img src="dcu-img/cyborg.jpg" alt="" loading="lazy" decoding="async" width="320" height="400">
+            <div class="card-copy">
+              <h3>Cyborg</h3>
+              <p>Half man, half machine. Fights with heart and cutting-edge tech.</p>
+            </div>
+          </article>
+          <article class="profile" id="profile-7">
+            <img src="dcu-img/green lantern.jpg" alt="" loading="lazy" decoding="async" width="320" height="400">
+            <div class="card-copy">
+              <h3>Green Lantern</h3>
+              <p>Galactic guardian powered by will and the Green Power Ring.</p>
+            </div>
+          </article>
+          <article class="profile" id="profile-8">
+            <img src="dcu-img/shazam.jpg" alt="" loading="lazy" decoding="async" width="320" height="400">
+            <div class="card-copy">
+              <h3>Shazam</h3>
+              <p>A boy who becomes a magic-powered adult superhero by shouting 'SHAZAM!'</p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="group" data-group="1">
+        <h2>Magic &amp; Mystic Heroes</h2>
+        <div class="grid">
+          <article class="profile" id="profile-9">
+            <img src="dcu-img/zatznna.webp" alt="" loading="lazy" decoding="async" width="320" height="400">
+            <div class="card-copy">
+              <h3>Zatanna</h3>
+              <p>Magical stage performer with real sorcery, defender of mystic realms.</p>
+            </div>
+          </article>
+          <article class="profile" id="profile-10">
+            <img src="dcu-img/john-constantine.jpg" alt="" loading="lazy" decoding="async" width="320" height="400">
+            <div class="card-copy">
+              <h3>Constantine</h3>
+              <p>Occult detective and trickster who walks the line between light and dark.</p>
+            </div>
+          </article>
+          <article class="profile" id="profile-11">
+            <img src="dcu-img/dr-fate.jpg" alt="" loading="lazy" decoding="async" width="320" height="400">
+            <div class="card-copy">
+              <h3>Doctor Fate</h3>
+              <p>Lord of Order wielding powerful ancient magic through the Helmet of Nabu.</p>
+            </div>
+          </article>
+          <article class="profile" id="profile-12">
+            <img src="dcu-img/enchantress.jpg" alt="" loading="lazy" decoding="async" width="320" height="400">
+            <div class="card-copy">
+              <h3>Enchantress</h3>
+              <p>Powerful sorceress with a dark alter ego, wielding chaotic magic with immense potential.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="group" data-group="2">
+        <h2>Street-Level Heroes</h2>
+        <div class="grid">
+          <article class="profile" id="profile-13">
+            <img src="dcu-img/batgirl.jpg" alt="" loading="lazy" decoding="async" width="320" height="400">
+            <div class="card-copy">
+              <h3>Batgirl</h3>
+              <p>Smart, tough, and tech-savvy defender of Gotham.</p>
+            </div>
+          </article>
+          <article class="profile" id="profile-14">
+            <img src="dcu-img/nightwing.webp" alt="" loading="lazy" decoding="async" width="320" height="400">
+            <div class="card-copy">
+              <h3>Nightwing</h3>
+              <p>Former Robin, now solo vigilante with acrobatics and leadership skills.</p>
+            </div>
+          </article>
+          <article class="profile" id="profile-15">
+            <img src="dcu-img/Black Canary.jpg" alt="" loading="lazy" decoding="async" width="320" height="400">
+            <div class="card-copy">
+              <h3>Black Canary</h3>
+              <p>Expert martial artist and sonic scream wielder.</p>
+            </div>
+          </article>
+          <article class="profile" id="profile-16">
+            <img src="dcu-img/green-arrow.jpg" alt="" loading="lazy" decoding="async" width="320" height="400">
+            <div class="card-copy">
+              <h3>Green Arrow</h3>
+              <p>Billionaire archer with trick arrows and a passion for justice.</p>
+            </div>
+          </article>
+          <article class="profile" id="profile-17">
+            <img src="dcu-img/bluebeetle.webp" alt="" loading="lazy" decoding="async" width="320" height="400">
+            <div class="card-copy">
+              <h3>Blue Beetle</h3>
+              <p>Young hero fused with alien tech, creating a high-tech exosuit.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="group" data-group="3">
+        <h2>Teen Titans</h2>
+        <div class="grid">
+          <article class="profile" id="profile-18">
+            <img src="dcu-img/starfire.jpg" alt="" loading="lazy" decoding="async" width="320" height="400">
+            <div class="card-copy">
+              <h3>Starfire</h3>
+              <p>Alien warrior with solar blasts and a fierce heart.</p>
+            </div>
+          </article>
+          <article class="profile" id="profile-19">
+            <img src="dcu-img/beastboy.webp" alt="" loading="lazy" decoding="async" width="320" height="400">
+            <div class="card-copy">
+              <h3>Beast Boy</h3>
+              <p>Green shapeshifter who can become any animal.</p>
+            </div>
+          </article>
+          <article class="profile" id="profile-20">
+            <img src="dcu-img/raven.webp" alt="" loading="lazy" decoding="async" width="320" height="400">
+            <div class="card-copy">
+              <h3>Raven</h3>
+              <p>Mystic empath fighting to control her dark powers.</p>
+            </div>
+          </article>
+          <article class="profile" id="profile-21">
+            <img src="dcu-img/robin.webp" alt="" loading="lazy" decoding="async" width="320" height="400">
+            <div class="card-copy">
+              <h3>Robin</h3>
+              <p>Young protégé of Batman, trained in stealth and combat.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="group" data-group="4">
+        <h2>Other Heroes</h2>
+        <div class="grid">
+          <article class="profile" id="profile-22">
+            <img src="dcu-img/martian manhunter.webp" alt="" loading="lazy" decoding="async" width="320" height="400">
+            <div class="card-copy">
+              <h3>Martian Manhunter</h3>
+              <p>Alien telepath and shapeshifter from Mars, with a deep moral code.</p>
+            </div>
+          </article>
+          <article class="profile" id="profile-23">
+            <img src="dcu-img/hawkman&amp;hackwomen.jpg" alt="" loading="lazy" decoding="async" width="320" height="400">
+            <div class="card-copy">
+              <h3>Hawkman &amp; Hawkwoman</h3>
+              <p>Reincarnated champions wielding flight, strength, and ancient cosmic wisdom.</p>
+            </div>
+          </article>
+          <article class="profile" id="profile-24">
+            <img src="dcu-img/static_shock.jpg" alt="" loading="lazy" decoding="async" width="320" height="400">
+            <div class="card-copy">
+              <h3>Static Shock</h3>
+              <p>Teen hero who manipulates electricity to shock crime.</p>
+            </div>
+          </article>
+          <article class="profile" id="profile-25">
+            <img src="dcu-img/firestorm.webp" alt="" loading="lazy" decoding="async" width="320" height="400">
+            <div class="card-copy">
+              <h3>Firestorm</h3>
+              <p>Nuclear-powered fusion of two minds into one explosive hero.</p>
+            </div>
+          </article>
+          <article class="profile" id="profile-26">
+            <img src="dcu-img/atom.webp" alt="" loading="lazy" decoding="async" width="320" height="400">
+            <div class="card-copy">
+              <h3>The Atom</h3>
+              <p>Quantum-powered hero who shrinks to subatomic size.</p>
+            </div>
+          </article>
+          <article class="profile" id="profile-27">
+            <img src="dcu-img/Booster Gold.webp" alt="" loading="lazy" decoding="async" width="320" height="400">
+            <div class="card-copy">
+              <h3>Booster Gold</h3>
+              <p>Time-traveling hero obsessed with fame but grows into greatness.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="group" data-group="20">
+        <h2>Villains</h2>
+        <div class="grid">
+          <article class="profile text-profile" id="the-joker">
+            <div class="card-copy">
+              <h3>The Joker</h3>
+              <p>Batman’s longtime nemesis uses chaos and cruelty to terrorize Gotham.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="lex-luthor">
+            <div class="card-copy">
+              <h3>Lex Luthor</h3>
+              <p>The head of LexCorp pits his intellect and influence against Superman.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="darkseid">
+            <div class="card-copy">
+              <h3>Darkseid</h3>
+              <p>The ruler of Apokolips seeks the Anti-Life Equation to control free will.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="brainiac">
+            <div class="card-copy">
+              <h3>Brainiac</h3>
+              <p>A collector of knowledge who shrinks cities and takes them from their worlds.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="general-zod">
+            <div class="card-copy">
+              <h3>General Zod</h3>
+              <p>A Kryptonian military commander whose ambitions put him at odds with Superman.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="doomsday">
+            <div class="card-copy">
+              <h3>Doomsday</h3>
+              <p>A creature whose destructive rampage leads to a fatal confrontation with Superman.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="bane">
+            <div class="card-copy">
+              <h3>Bane</h3>
+              <p>A strategist who combines strength and planning to break Batman.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="riddler">
+            <div class="card-copy">
+              <h3>Riddler</h3>
+              <p>Edward Nygma uses puzzles to challenge Batman and draw attention to his crimes.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="penguin">
+            <div class="card-copy">
+              <h3>Penguin</h3>
+              <p>Oswald Cobblepot builds a criminal empire behind the Iceberg Lounge.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="two-face">
+            <div class="card-copy">
+              <h3>Two-Face</h3>
+              <p>Former district attorney Harvey Dent lets a coin decide the fate of his victims.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="scarecrow">
+            <div class="card-copy">
+              <h3>Scarecrow</h3>
+              <p>Jonathan Crane uses fear toxin to provoke terrifying hallucinations.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="ras-al-ghul">
+            <div class="card-copy">
+              <h3>Ra’s al Ghul</h3>
+              <p>The leader of the League of Assassins seeks to remake civilization.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="poison-ivy">
+            <div class="card-copy">
+              <h3>Poison Ivy</h3>
+              <p>Pamela Isley uses her control of plants to protect nature, often at Gotham’s expense.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="sinestro">
+            <div class="card-copy">
+              <h3>Sinestro</h3>
+              <p>A former Green Lantern who builds a corps powered by fear.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="reverse-flash">
+            <div class="card-copy">
+              <h3>Reverse-Flash</h3>
+              <p>Eobard Thawne uses super-speed and time travel against Barry Allen.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="deathstroke">
+            <div class="card-copy">
+              <h3>Deathstroke</h3>
+              <p>Slade Wilson is a mercenary and recurring opponent of the Teen Titans.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="cheetah">
+            <div class="card-copy">
+              <h3>Cheetah</h3>
+              <p>Barbara Minerva becomes a powerful opponent of Wonder Woman.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="black-manta">
+            <div class="card-copy">
+              <h3>Black Manta</h3>
+              <p>A deep-sea adversary whose vendetta puts him at odds with Aquaman.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="ocean-master">
+            <div class="card-copy">
+              <h3>Ocean Master</h3>
+              <p>Orm challenges Aquaman for the throne of Atlantis.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="trigon">
+            <div class="card-copy">
+              <h3>Trigon</h3>
+              <p>A demon who seeks to use his daughter Raven to extend his power.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="captain-cold">
+            <div class="card-copy">
+              <h3>Captain Cold</h3>
+              <p>Leonard Snart uses a cold gun and leads the Rogues.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="black-adam">
+            <div class="card-copy">
+              <h3>Black Adam</h3>
+              <p>A champion of Kahndaq whose ruthless methods bring him into conflict with Shazam.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="group" data-group="21">
+        <h2>More heroes</h2>
+        <div class="grid">
+          <article class="profile text-profile" id="supergirl">
+            <div class="card-copy">
+              <h3>Supergirl</h3>
+              <p>Kara Zor-El uses her Kryptonian powers to protect Earth.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="red-hood">
+            <div class="card-copy">
+              <h3>Red Hood</h3>
+              <p>Former Robin Jason Todd returns to Gotham with a harsher approach to crime.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="red-robin">
+            <div class="card-copy">
+              <h3>Red Robin</h3>
+              <p>Tim Drake deduces Batman’s identity and becomes one of his closest allies.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="plastic-man">
+            <div class="card-copy">
+              <h3>Plastic Man</h3>
+              <p>Patrick O’Brian can stretch and reshape his body.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="mister-miracle">
+            <div class="card-copy">
+              <h3>Mister Miracle</h3>
+              <p>Scott Free uses his talent for escape to break free of Apokolips.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="big-barda">
+            <div class="card-copy">
+              <h3>Big Barda</h3>
+              <p>A former warrior of Apokolips who defects and fights alongside Mister Miracle.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="mera">
+            <div class="card-copy">
+              <h3>Mera</h3>
+              <p>A warrior and Atlantean queen who can shape water.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="batwoman">
+            <div class="card-copy">
+              <h3>Batwoman</h3>
+              <p>Kate Kane uses military training to protect Gotham.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="batwing">
+            <div class="card-copy">
+              <h3>Batwing</h3>
+              <p>Luke Fox fights crime in advanced armor.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="vixen">
+            <div class="card-copy">
+              <h3>Vixen</h3>
+              <p>Mari McCabe channels animal abilities through the Tantu Totem.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="group" data-group="22">
+        <h2>Antiheroes &amp; rivals</h2>
+        <div class="grid">
+          <article class="profile text-profile" id="harley-quinn">
+            <div class="card-copy">
+              <h3>Harley Quinn</h3>
+              <p>Former Arkham psychiatrist Harleen Quinzel eventually strikes out on her own.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="catwoman">
+            <div class="card-copy">
+              <h3>Catwoman</h3>
+              <p>Selina Kyle balances burglary with a complicated partnership with Batman.</p>
+            </div>
+          </article>
+          <article class="profile text-profile" id="peacemaker">
+            <div class="card-copy">
+              <h3>Peacemaker</h3>
+              <p>Christopher Smith pursues his idea of peace through extreme measures.</p>
+            </div>
+          </article>
+        </div>
+      </section>
     </div>
-  </div>
-
-  <footer>
-    <p>&copy; 2025 Kaiju Wiki | DC Universe</p>
-  </footer>
+  </main>
+  <footer class="shell">Cinematic Wiki · A fan project by R.S. <a href="https://www.dc.com/characters">DC character directory</a></footer>
+  <button id="friday-toggle" type="button" aria-expanded="false" aria-controls="friday-panel" hidden>FRIDAY</button>
+  <section id="friday-panel" aria-labelledby="friday-title" hidden>
+    <div class="panel-heading"><h2 id="friday-title">FRIDAY</h2><button id="friday-close" type="button">Close</button></div>
+    <div id="chatbox" role="log" aria-label="Conversation"></div>
+    <form id="friday-form">
+      <label for="userInput">Ask about a character or topic</label>
+      <input type="text" id="userInput" required>
+      <div class="actions"><button type="submit">Send</button><button id="mic" type="button" hidden>Use microphone</button></div>
+      <label id="voice-control" hidden>Voice volume <input type="range" id="volumeControl" min="0" max="1" step="0.1" value="0.5"></label>
+    </form>
+    <p id="friday-status" role="status"></p>
+  </section>
 </body>
 </html>
