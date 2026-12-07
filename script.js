@@ -58,6 +58,17 @@ if (title && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   }));
 }
 
+const feature = document.querySelector(".fade-section");
+if (feature && "IntersectionObserver" in window &&
+    !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    feature.classList.add("fade-in");
+    observer.disconnect();
+  }, { threshold: 0.1 });
+  observer.observe(feature);
+}
+
 for (const card of document.querySelectorAll(".profile[tabindex]")) {
   card.addEventListener("click", () => card.classList.toggle("active"));
   card.addEventListener("keydown", event => {
@@ -113,6 +124,7 @@ async function loadCatalog(link) {
 }
 
 if (category) {
+  byId("profile-filters").hidden = false;
   query.addEventListener("input", filterProfiles);
   category.addEventListener("change", filterProfiles);
   form.addEventListener("submit", event => {
@@ -139,6 +151,7 @@ if (category) {
       return;
     }
     searchStatus.textContent = "Searching the archives…";
+    searchStatus.scrollIntoView({ block: "nearest" });
     const catalogs = await Promise.allSettled(worlds.map(loadCatalog));
     if (request !== revision) return;
     const profiles = catalogs.flatMap(result => result.status === "fulfilled" ? result.value : []);
@@ -186,7 +199,6 @@ function toggleFriday(open) {
 }
 
 fridayToggle.addEventListener("click", () => toggleFriday(fridayPanel.hidden));
-byId("friday-close").addEventListener("click", () => toggleFriday(false));
 fridayPanel.addEventListener("keydown", event => {
   if (event.key === "Escape") toggleFriday(false);
 });
@@ -194,6 +206,7 @@ fridayPanel.addEventListener("keydown", event => {
 function appendMessage(text, source) {
   const message = document.createElement("p");
   message.textContent = text;
+  if (text.startsWith("FRIDAY: ")) message.classList.add("ai-msg");
   if (source) {
     const link = document.createElement("a");
     link.href = source;
