@@ -62,17 +62,6 @@ body:has(#explore) { --clr-accent: #76ff03; }
 .profile:target { outline: 2px solid #fff; outline-offset: 4px; }
 .profile:target .card-content, .profile:focus-within .card-content { opacity: 1; transform: translateY(0); }
 .profile img { object-position: center 30%; }
-.text-profile { cursor: default; min-width: 0; }
-.text-profile .card-content {
-  position: static;
-  opacity: 1;
-  height: auto;
-  min-height: 100%;
-  transform: none;
-  overflow: visible;
-  background: transparent;
-}
-.text-profile .card-content h3 { color: #fff; text-shadow: 0 0 .6rem var(--clr-accent); }
 
 
 .card.active .card-content { opacity: 1; transform: translateY(0); }
@@ -98,4 +87,21 @@ body:has(#explore) { --clr-accent: #76ff03; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   #intro-toggle { opacity: 1; }
+}
+
+.portrait-frame {
+  position: relative;
+  height: 280px;
+  overflow: hidden;
+}
+body:has(link[href="DcStyle.css"]) .portrait-frame { height: 300px; }
+.card .portrait-sheet {
+  position: absolute;
+  top: var(--portrait-top);
+  left: var(--portrait-left);
+  width: var(--portrait-width);
+  height: var(--portrait-height);
+  max-width: none;
+  margin: 0;
+  object-fit: fill;
 }
