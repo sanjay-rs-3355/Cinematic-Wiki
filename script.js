@@ -69,28 +69,15 @@ if (feature && "IntersectionObserver" in window &&
   observer.observe(feature);
 }
 
-for (const card of document.querySelectorAll(".profile[tabindex]")) {
-  card.addEventListener("click", event => {
-    if (!event.target.closest("button")) card.classList.toggle("active");
-  });
-  card.addEventListener("keydown", event => {
-    if (event.target === card && (event.key === "Enter" || event.key === " ")) {
-      event.preventDefault();
-      card.classList.toggle("active");
-    }
-  });
-}
-
 const groups = [...document.querySelectorAll("[data-group]")];
-const profileButtons = [...document.querySelectorAll(".profile-details-button")];
+const profiles = [...document.querySelectorAll(".profile[tabindex]")];
 
 function profileText(card) {
   return [card.querySelector(".card-content").textContent, card.dataset.featured, card.dataset.identity]
     .filter(Boolean).join(" ");
 }
 
-if (profileButtons.length) {
-  const profiles = profileButtons.map(button => button.closest(".profile"));
+if (profiles.length) {
   const dialog = document.createElement("dialog");
   dialog.className = "profile-dialog";
   dialog.setAttribute("aria-labelledby", "profile-dialog-name");
@@ -151,11 +138,19 @@ if (profileButtons.length) {
     dialog.scrollTop = 0;
   }
 
-  for (const button of profileButtons) {
-    button.hidden = false;
-    button.addEventListener("click", () => {
-      opener = button;
-      showProfile(button.closest(".profile"));
+  for (const card of profiles) {
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-haspopup", "dialog");
+    card.setAttribute("aria-label", card.querySelector("h3").textContent);
+    card.addEventListener("click", () => {
+      opener = card;
+      showProfile(card);
+    });
+    card.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        card.click();
+      }
     });
   }
   dialog.addEventListener("close", () => opener?.focus());
