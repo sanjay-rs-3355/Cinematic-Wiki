@@ -154,6 +154,14 @@ if (profiles.length) {
     });
   }
   dialog.addEventListener("close", () => opener?.focus());
+
+  // Search links open the result directly; ordinary section anchors still work as before.
+  const requestedProfile = new URLSearchParams(location.search).get("profile");
+  const selected = requestedProfile && byId(requestedProfile);
+  if (selected && profiles.includes(selected)) {
+    opener = selected;
+    showProfile(selected);
+  }
 }
 
 const form = byId("archive-search");
@@ -190,8 +198,9 @@ async function loadCatalog(link) {
   const doc = new DOMParser().parseFromString(await response.text(), "text/html");
   const profiles = [...doc.querySelectorAll(".profile")].map(card => ({
     name: card.querySelector("h3").textContent,
+    identity: card.dataset.identity || "",
     text: card.closest(".group").querySelector("h2").textContent + " " + profileText(card),
-    url: url + "#" + card.id,
+    url: url + "?profile=" + encodeURIComponent(card.id) + "#" + encodeURIComponent(card.id),
     world: link.textContent
   }));
   if (!profiles.length) throw new Error("Archive is empty");
@@ -210,7 +219,19 @@ if (category) {
   filterProfiles();
 } else {
   const results = byId("search-results");
+  searchStatus.tabIndex = -1;
+  form.setAttribute("aria-controls", results.id);
   let revision = 0;
+
+  function relevance(term, profile) {
+    const normalizedTerm = normalize(term);
+    const compact = value => normalize(value).replaceAll(" ", "");
+    if (normalize(profile.name) === normalizedTerm) return 4;
+    if (compact(profile.name) === compact(term)) return 3;
+    if (profile.identity && normalize(profile.identity) === normalizedTerm) return 2;
+    if (matches(term, profile.name)) return 1;
+    return 0;
+  }
   query.addEventListener("input", () => {
     revision++;
     results.hidden = true;
@@ -227,12 +248,14 @@ if (category) {
       return;
     }
     searchStatus.textContent = "Searching the archives…";
-    searchStatus.scrollIntoView({ block: "nearest" });
     const catalogs = await Promise.allSettled(worlds.map(loadCatalog));
     if (request !== revision) return;
     const profiles = catalogs.flatMap(result => result.status === "fulfilled" ? result.value : []);
-    const found = profiles.filter(profile => matches(term, profile.world + " " + profile.text));
-    found.sort((a, b) => Number(matches(term, b.name)) - Number(matches(term, a.name)));
+    const found = profiles
+      .map(profile => ({ profile, rank: relevance(term, profile) }))
+      .filter(({ profile, rank }) => rank || matches(term, profile.world + " " + profile.text))
+      .sort((a, b) => b.rank - a.rank || a.profile.name.localeCompare(b.profile.name))
+      .map(({ profile }) => profile);
     for (const profile of found) {
       const item = document.createElement("li");
       const link = document.createElement("a");
@@ -244,7 +267,12 @@ if (category) {
     const unavailable = catalogs.filter(result => result.status === "rejected").length;
     results.hidden = !found.length;
     const count = found.length ? found.length + (found.length === 1 ? " match." : " matches.") : "No matching profiles.";
-    searchStatus.textContent = count + (unavailable ? " Some archives could not be loaded. Try again." : "");
+    searchStatus.textContent = count + (unavailable
+      ? " Some archives could not be loaded. Try again."
+      : found.length ? "" : " Try a character’s name or team.");
+    // Move to the result count only if the visitor is still using the search.
+    // Their next Tab lands on the first result instead of traversing the video.
+    if (form.contains(document.activeElement)) searchStatus.focus();
   });
 }
 
